@@ -27,7 +27,9 @@ type Evidence struct {
 // MisbehaviourError carries Evidence.
 type MisbehaviourError struct{ Evidence Evidence }
 
-func (e *MisbehaviourError) Error() string { return fmt.Sprintf("%v: %s", ErrMisbehaviour, e.Evidence.Reason) }
+func (e *MisbehaviourError) Error() string {
+	return fmt.Sprintf("%v: %s", ErrMisbehaviour, e.Evidence.Reason)
+}
 
 func (e *MisbehaviourError) Unwrap() error { return ErrMisbehaviour }
 
